@@ -1,0 +1,7 @@
+# Claves: nunca se suben
+.env
+clave*.txt
+
+# Archivos que crea Python y no hacen falta
+__pycache__/
+.venv/
