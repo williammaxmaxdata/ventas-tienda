@@ -19,3 +19,5 @@ python informe.py
 ## Activar el resumen con IA
 
 En GitHub: **Settings > Secrets and variables > Actions > New repository secret**. Nombre: `ANTHROPIC_API_KEY`. Valor: tu clave. No la escribas nunca en un archivo.
+
+Proyecto de la guía de GitHub
