@@ -1,0 +1,54 @@
+name: Informe de ventas
+
+# Cuándo se ejecuta
+on:
+  push:
+    paths: ['ventas/**']        # cada vez que se sube un archivo de ventas
+  workflow_dispatch:            # con un botón en la web, o desde n8n
+  schedule:
+    - cron: '17 8 * * *'        # cada mañana, por si algo no se ejecutó
+      timezone: "Europe/Madrid"
+
+# Permiso para guardar el informe en el repositorio
+permissions:
+  contents: write
+
+# Si se suben varios archivos seguidos, las ejecuciones van de una en una
+concurrency:
+  group: informe
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copiar el proyecto
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Instalar las librerías
+        run: pip install -r requirements.txt
+
+      - name: Escribir el informe
+        run: python informe.py
+
+      - name: Resumir con IA
+        run: python resumen_ia.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Guardar el informe
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add informe
+          git diff --cached --quiet && exit 0
+          git commit -m "Informe actualizado"
+          git pull --rebase
+          git push
