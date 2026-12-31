@@ -1,7 +1,6 @@
-**Resumen de ventas (22/12/2026)**
+**Resumen del 22/12/2026:** ventas del día de 2.632,30 € y acumulado mensual de 23.322,90 €.
 
-Total del día: 2.632,30 € (acumulado del mes: 23.322,90 €).
-
-- **Mejor tienda:** Sevilla, con 932,90 € en el día, aunque bajó un 9,1 % frente al día anterior.
-- **Peor tienda:** Valencia, con la mayor caída (-12,7 %).
-- **Revisar:** Madrid subió un 151,5 %, pero tuvo la cifra diaria más baja (829,60 €). Conviene confirmar si el repunte se mantiene. Sevilla también tiene el menor acumulado del mes (7.619,50 €).
+- **Mejor tienda:** Sevilla, con 932,90 € en el día.
+- **Peor tienda:** Valencia, con la mayor caída frente al día anterior (-12,7 %).
+- **Destacado:** Madrid creció un 151,5 % frente a ayer, aunque tuvo la menor venta del día (829,60 €).
+- **Conviene revisar:** Sevilla tiene el acumulado mensual más bajo (7.619,50 €).
